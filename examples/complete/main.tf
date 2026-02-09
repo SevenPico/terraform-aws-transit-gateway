@@ -3,19 +3,17 @@ provider "aws" {
 }
 
 module "vpc_prod" {
-  source  = "cloudposse/vpc/aws"
-  version = "2.1.0"
+  source  = "SevenPico/vpc/aws"
+  version = "3.0.2"
 
   ipv4_primary_cidr_block = "172.16.0.0/16"
 
-  enabled    = true
-  attributes = ["prod"]
-  context    = module.this.context
+  context = module.context.context
 }
 
 module "subnets_prod" {
-  source  = "cloudposse/dynamic-subnets/aws"
-  version = "2.4.1"
+  source  = "SevenPico/dynamic-subnets/aws"
+  version = "3.1.3"
 
   availability_zones      = var.availability_zones
   vpc_id                  = module.vpc_prod.vpc_id
@@ -25,25 +23,22 @@ module "subnets_prod" {
   nat_instance_enabled    = false
   map_public_ip_on_launch = false
 
-  enabled    = true
   attributes = ["prod"]
-  context    = module.this.context
+  context    = module.context.context
 }
 
 module "vpc_staging" {
-  source  = "cloudposse/vpc/aws"
-  version = "2.1.0"
+  source  = "SevenPico/vpc/aws"
+  version = "3.0.2"
 
   ipv4_primary_cidr_block = "172.32.0.0/16"
 
-  enabled    = true
-  attributes = ["staging"]
-  context    = module.this.context
+  context = module.context.context
 }
 
 module "subnets_staging" {
-  source  = "cloudposse/dynamic-subnets/aws"
-  version = "2.4.1"
+  source  = "SevenPico/dynamic-subnets/aws"
+  version = "3.1.3"
 
   availability_zones      = var.availability_zones
   vpc_id                  = module.vpc_staging.vpc_id
@@ -53,25 +48,22 @@ module "subnets_staging" {
   nat_instance_enabled    = false
   map_public_ip_on_launch = false
 
-  enabled    = true
   attributes = ["staging"]
-  context    = module.this.context
+  context    = module.context.context
 }
 
 module "vpc_dev" {
-  source  = "cloudposse/vpc/aws"
-  version = "2.1.0"
+  source  = "SevenPico/vpc/aws"
+  version = "3.0.2"
 
   ipv4_primary_cidr_block = "172.48.0.0/16"
 
-  enabled    = true
-  attributes = ["dev"]
-  context    = module.this.context
+  context = module.context.context
 }
 
 module "subnets_dev" {
-  source  = "cloudposse/dynamic-subnets/aws"
-  version = "2.4.1"
+  source  = "SevenPico/dynamic-subnets/aws"
+  version = "3.1.3"
 
   availability_zones      = var.availability_zones
   vpc_id                  = module.vpc_dev.vpc_id
@@ -81,9 +73,8 @@ module "subnets_dev" {
   nat_instance_enabled    = false
   map_public_ip_on_launch = false
 
-  enabled    = true
   attributes = ["dev"]
-  context    = module.this.context
+  context    = module.context.context
 }
 
 locals {
@@ -143,5 +134,5 @@ module "transit_gateway" {
   ram_resource_share_enabled = false
   config                     = local.transit_gateway_config
 
-  context = module.this.context
+  context = module.context.context
 }

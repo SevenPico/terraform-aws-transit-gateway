@@ -63,7 +63,7 @@ module "transit_gateway" {
     }
   }
 
-  context = module.this.context
+  context = module.context.context
 
   providers = {
     aws = aws.network
@@ -101,7 +101,7 @@ module "transit_gateway_vpc_attachments_and_subnet_routes_prod" {
     }
   }
 
-  context = module.this.context
+  context = module.context.context
 
   providers = {
     aws = aws.prod
@@ -135,7 +135,7 @@ module "transit_gateway_vpc_attachments_and_subnet_routes_staging" {
     }
   }
 
-  context = module.this.context
+  context = module.context.context
 
   providers = {
     aws = aws.staging
@@ -167,7 +167,7 @@ module "transit_gateway_vpc_attachments_and_subnet_routes_dev" {
     }
   }
 
-  context = module.this.context
+  context = module.context.context
 
   providers = {
     aws = aws.dev

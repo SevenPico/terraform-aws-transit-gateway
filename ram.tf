@@ -1,5 +1,5 @@
 locals {
-  ram_resource_share_enabled = module.this.enabled && var.ram_resource_share_enabled
+  ram_resource_share_enabled = module.context.enabled && var.ram_resource_share_enabled
 
   ram_principals_provided = var.ram_principal != null || length(var.ram_principals) > 0
   ram_principals = toset(local.ram_resource_share_enabled ? toset(
@@ -16,9 +16,9 @@ locals {
 # https://docs.aws.amazon.com/ram/latest/userguide/what-is.html
 resource "aws_ram_resource_share" "default" {
   count                     = local.ram_resource_share_enabled ? 1 : 0
-  name                      = module.this.id
+  name                      = module.context.id
   allow_external_principals = var.allow_external_principals
-  tags                      = module.this.tags
+  tags                      = module.context.tags
 }
 
 # Share the Transit Gateway with the Organization if RAM principal was not provided
